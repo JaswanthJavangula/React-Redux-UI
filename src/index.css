@@ -1,0 +1,35 @@
+body {
+  margin: 0;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: #1f2028;
+  background: #fff;
+}
+
+.app {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.app h1 {
+  font-size: 48px;
+  margin: 0;
+}
+
+.app button {
+  font-size: 16px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: 1px solid #aa3bff;
+  background: #fff;
+  color: #aa3bff;
+  cursor: pointer;
+}
+
+.app button:hover {
+  background: rgba(170, 59, 255, 0.1);
+}
