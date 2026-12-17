@@ -1,19 +1,12 @@
-import { useAppDispatch, useAppSelector } from './app/hooks'
-import { setMessage } from './features/greeting/greetingSlice'
 
+import ListGroup from './components/ListGroup';
 function App() {
-  const message = useAppSelector((state) => state.greeting.message)
-  const dispatch = useAppDispatch()
+  let listItems = ["Item 1", "Item 2", "Item 4"];
 
-  return (
-    <div className="app">
-      <h1>{message}</h1>
-      <p>This page's text is served from the Redux store.</p>
-      <button type="button" onClick={() => dispatch(setMessage('Hello from Redux!'))}>
-        Update message
-      </button>
-    </div>
-  )
+
+  const handleItemClick = (item: string) => {
+    console.log(item);
+  }
+  return <ListGroup items={listItems} title={'List Title'} onItemClick={handleItemClick} />
 }
-
-export default App
+export default App;
