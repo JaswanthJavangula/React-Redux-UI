@@ -1,12 +1,23 @@
 
-import ListGroup from './components/ListGroup';
+import './css/App.css';
+import Home from './pages/Home';
+import { Routes, Route } from 'react-router-dom';
+import Favorites from './pages/Favorites';
+import NavigationBar from './components/NavigationBar';
 function App() {
-  let listItems = ["Item 1", "Item 2", "Item 4"];
+
+  return (
+    <div><NavigationBar />
+
+      <main className="main-content">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/favorites" element={<Favorites />} />
+        </Routes>
+      </main>
+    </div>
+  )
 
 
-  const handleItemClick = (item: string) => {
-    console.log(item);
-  }
-  return <ListGroup items={listItems} title={'List Title'} onItemClick={handleItemClick} />
 }
 export default App;
