@@ -1,15 +1,30 @@
 import MovieCard from '../components/MovieCard';
 import { useState, useEffect } from 'react';
-import { searchMovie, getPopularMovies } from '../services/MoviesAPI';
+import { getPopularMovies, searchMovie, mapMovie } from '../services/MoviesAPI';
+
+type Movie = ReturnType<typeof mapMovie>;
 
 function Home() {
 
     const [searchText, setSearchText] = useState('');
-    const [searchedMovies, setSearchedMovies] = useState([])
-    const [error, setError] = useState(null)
+    const [searchedMovies, setSearchedMovies] = useState<Movie[]>([])
+    const [_, setError] = useState<unknown>(null)
     const [loading, setLoading] = useState(true)
-    const handleSearch = () => {
-        alert(searchText);
+    const handleSearch = async (e) => {
+        e.preventDefault()
+        if (!searchText.trim() || loading) return
+        setLoading(true)
+        try {
+            const searchResults = await searchMovie(searchText)
+            setSearchedMovies(searchResults)
+            setError(null)
+        }
+        catch (err) {
+            setError(err)
+        }
+        finally {
+            setLoading(false)
+        }
     };
 
 
@@ -23,12 +38,10 @@ function Home() {
             }
             catch (err) {
                 console.log(err)
-                error == err
-                setError(error)
+                setError(err)
             }
             finally {
-                loading == false
-                setLoading(loading)
+                setLoading(false)
             }
         }
 
