@@ -18,6 +18,14 @@ Then open the printed local URL (default `http://localhost:5173/`) in your brows
 - `npm run preview` — preview the production build locally.
 - `npm run lint` — run `oxlint`.
 
+## Tailwind CSS
+
+Tailwind CSS 3 runs through `css.postcss.plugins` in `vite.config.ts`, not
+Vite's top-level `plugins` array. The health tracker stylesheet uses the
+`@tailwind base`, `@tailwind components`, and `@tailwind utilities` directives.
+Template paths in `tailwind.config.js` cover `index.html` and source files under
+`src/` so Tailwind can generate the utilities used by the app.
+
 ## Project structure
 
 ```
