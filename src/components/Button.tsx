@@ -1,8 +1,16 @@
+import type { ComponentProps, ReactNode } from "react"
+
 type ButtonProps = {
-    children: React.ReactNode
-}
-export default function Button({ children }: ButtonProps) {
+    variant?: "primary" | "secondary" | "ghost-destructive"
+} & ComponentProps<"button">
+export default function Button({ variant = "primary", ...props }: ButtonProps) {
     return (
-        <button className="bg-violet-600 hover:bg-violet-500 transition-colors px-2 py-1 rounded disabled:cursor-not-allowed">{children}</button>
+        <button {...props}
+            className="bg-violet-600 hover:bg-violet-500 
+            transition-colors px-2 py-1 rounded  
+            disabled:opacity-30 
+            disabled:cursor-not-allowed">
+        </button>
     )
 }
+
